@@ -62,7 +62,7 @@ func add_content(content:Control):
 func _on_gui_input(event:InputEvent):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			grab_focus(true)
+			grab_focus() # cannot pass arg to maintain 4.4 compat
 
 func set_folded(state:bool):
 	_sub_vbox.visible = not state
