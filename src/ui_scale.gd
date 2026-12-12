@@ -1,5 +1,7 @@
 #! namespace UIRuntime class UIScale
 
+const UEngine = preload("uid://d3ly5y4q2tx57") #! resolve UtilR.UEngine
+
 ## Pixel scale for hardcoded UI sizes.
 ##
 ## In the editor this is EditorInterface.get_editor_scale(): the editor scales its theme, not its
@@ -13,11 +15,7 @@ static var override := -1.0
 static func get_scale() -> float:
 	if override > 0.0:
 		return override
-	# has_singleton is true in a game run from the editor binary, but get_singleton then fails:
-	# is_editor_hint is the reliable "inside the editor" test.
-	if Engine.is_editor_hint() and Engine.has_singleton(&"EditorInterface"):
-		return Engine.get_singleton(&"EditorInterface").get_editor_scale()
-	return 1.0
+	return UEngine.get_editor_scale()
 
 ## [param v] scaled.
 static func px(v: float) -> float:
