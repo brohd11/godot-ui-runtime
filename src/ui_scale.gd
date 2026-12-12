@@ -13,7 +13,9 @@ static var override := -1.0
 static func get_scale() -> float:
 	if override > 0.0:
 		return override
-	if Engine.has_singleton(&"EditorInterface"):
+	# has_singleton is true in a game run from the editor binary, but get_singleton then fails:
+	# is_editor_hint is the reliable "inside the editor" test.
+	if Engine.is_editor_hint() and Engine.has_singleton(&"EditorInterface"):
 		return Engine.get_singleton(&"EditorInterface").get_editor_scale()
 	return 1.0
 
