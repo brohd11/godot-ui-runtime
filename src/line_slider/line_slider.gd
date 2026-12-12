@@ -4,6 +4,8 @@ extends MarginContainer
 # Signals
 signal value_changed(new_value: float)
 
+const UIScale = preload("../ui_scale.gd")
+
 static var _cache:={}
 
 # Exports
@@ -124,7 +126,7 @@ func _setup_nodes():
 	var spacer = Control.new()
 	_label_hbox.add_child(spacer)
 	spacer.mouse_filter = Control.MOUSE_FILTER_PASS
-	spacer.custom_minimum_size.x = 8
+	spacer.custom_minimum_size.x = UIScale.px(8)
 	
 	_label = Label.new()
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -163,7 +165,7 @@ func _setup_nodes():
 	_slider = HSlider.new()
 	_slider_add_icon_overide()
 	_slider.add_theme_stylebox_override("slider", get_line_sb())
-	_slider.add_theme_icon_override("grabber_highlight", get_square(Color.WHITE, 6))
+	_slider.add_theme_icon_override("grabber_highlight", get_square(Color.WHITE, UIScale.pxi(6)))
 	# Important: Ignore mouse so the parent Control handles the "Click vs Drag" logic
 	#_slider.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
@@ -249,7 +251,7 @@ func _gui_input(event: InputEvent):
 	elif event is InputEventMouseMotion:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			var dist = event.global_position.distance_to(_mouse_start_pos)
-			if dist > 2.0: # Drag threshold
+			if dist > UIScale.px(2.0): # Drag threshold
 				_is_dragging = true
 			
 			if _is_dragging:
@@ -320,10 +322,10 @@ func _cancel_edit():
 
 func _slider_add_icon_overide():
 	if _is_dragging:
-		_slider.add_theme_icon_override("grabber", get_square(Color.WHITE))
+		_slider.add_theme_icon_override("grabber", get_square(Color.WHITE, UIScale.pxi(4)))
 	else:
 		var color = Color.WHITE * 0.8 if _mouse_in_panel else Color.WHITE * 0.6
-		_slider.add_theme_icon_override("grabber", get_square(color))
+		_slider.add_theme_icon_override("grabber", get_square(color, UIScale.pxi(4)))
 	
 
 
@@ -345,7 +347,7 @@ static func get_line_sb():
 	if cached != null:
 		return cached
 	var line_sb = StyleBoxLine.new()
-	line_sb.thickness = 2
+	line_sb.thickness = UIScale.pxi(2)
 	_cache["line_sb"] = line_sb
 	return line_sb
 

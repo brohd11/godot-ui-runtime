@@ -2,6 +2,7 @@
 extends Control
 
 const ClickState = preload("uid://c8l2o7cw3fklh") #! resolve UtilR.Inputs.ClickState
+const UIScale = preload("../ui_scale.gd")
 
 var dragging: bool = false
 var target_control: Control
@@ -29,19 +30,17 @@ func _ready():
 	mouse_exited.connect(func(): mouse_in_dragger = false; queue_redraw())
 	
 	if vertical:
-		custom_minimum_size.y = 4
+		custom_minimum_size.y = UIScale.px(4)
 	else:
-		custom_minimum_size.x = 4
+		custom_minimum_size.x = UIScale.px(4)
 	
 	
 	var ed_interface = Engine.get_singleton(&"EditorInterface")
 	if ed_interface:
 		if vertical:
 			grabber_icon = ed_interface.get_editor_theme().get_icon("v_grabber", "SplitContainer")
-			custom_minimum_size.y *= ed_interface.get_editor_scale()
 		else:
 			grabber_icon = ed_interface.get_editor_theme().get_icon("h_grabber", "SplitContainer")
-			custom_minimum_size.x *= ed_interface.get_editor_scale()
 
 
 func _draw():

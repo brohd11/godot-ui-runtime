@@ -2,6 +2,7 @@
 extends PanelContainer
 
 const LineSlider = preload("uid://dgkq7atn21a7j") #! resolve UIRuntime.LineSlider
+const UIScale = preload("../ui_scale.gd")
 
 enum Mode{
 	ROTATION,
@@ -115,7 +116,7 @@ class Vector3Container extends PanelContainer:
 			if not vertical and i < 2:
 				var spacer = Control.new()
 				axes_container.add_child(spacer)
-				spacer.custom_minimum_size.x = 4
+				spacer.custom_minimum_size.x = UIScale.px(4)
 		
 		
 		match mode:
