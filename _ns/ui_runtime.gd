@@ -10,5 +10,5 @@ const LineSlider = preload("uid://dgkq7atn21a7j") # res://addons/_lib/ui_runtime
 const PathBar = preload("uid://bw2knsytgo0vu") # res://addons/_lib/ui_runtime/src/path_bar/path_bar.gd
 const SplitWrapper = preload("uid://ceuhswngaxtvo") # res://addons/_lib/ui_runtime/src/container/split_wrapper.gd
 const Tabs = preload("uid://dlka48bri3xer") # res://addons/_lib/ui_runtime/_ns/ui_runtime/tabs.gd
-const UIScale = preload("res://addons/_lib/ui_runtime/src/ui_scale.gd") # res://addons/_lib/ui_runtime/src/ui_scale.gd
+const UIScale = preload("uid://ccllu3j16tkox") # res://addons/_lib/ui_runtime/src/ui_scale.gd
 const VectorContainer = preload("uid://dmxa5afpv756t") # res://addons/_lib/ui_runtime/src/container/vector_container.gd
