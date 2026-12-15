@@ -10,6 +10,8 @@ var _content_margin:= MarginContainer.new()
 var content_vbox:= VBoxContainer.new()
 
 var margin:=4
+## Extra top margin so the first item doesn't touch the header. It sits inside _sub_vbox, so it hides when folded.
+var header_gap:=4
 
 func _ready() -> void:
 	var ed_int = Engine.get_singleton("EditorInterface")
@@ -37,6 +39,7 @@ func _ready() -> void:
 
 func set_content_margin(new_val:int):
 	Margin.set_margins(_content_margin, new_val)
+	_content_margin.add_theme_constant_override(Margin.MARGIN_TOP, new_val + header_gap)
 
 func _on_title_button_pressed():
 	_sub_vbox.visible = not _sub_vbox.visible
