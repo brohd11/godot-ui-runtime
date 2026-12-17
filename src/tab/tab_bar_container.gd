@@ -1,7 +1,6 @@
 #! namespace UIRuntime.Tabs class TabBarContainer
 extends VBoxContainer
 
-const UEngine = preload("uid://d3ly5y4q2tx57") #! resolve UtilR.UEngine
 
 const _TAB_CONTROL = &"_tab_control"
 
@@ -25,11 +24,10 @@ func _ready() -> void:
 	
 	_tab_panel = PanelContainer.new()
 	_tab_bar_hbox.add_child(_tab_panel)
-	# Outside the editor (a running game) the panel keeps its theme's look.
-	var editor_interface = UEngine.get_editor_interface()
-	if is_instance_valid(editor_interface):
-		var ed_theme = editor_interface.get_editor_theme()
-		_tab_panel.add_theme_stylebox_override(&"panel", ed_theme.get_stylebox(&"tabbar_background", &"TabContainer"))
+	# The bar behind the tabs, as TabContainer draws it. Looked up in this control's theme: the
+	# editor theme in the editor, the project theme in a game.
+	if has_theme_stylebox(&"tabbar_background", &"TabContainer"):
+		_tab_panel.add_theme_stylebox_override(&"panel", get_theme_stylebox(&"tabbar_background", &"TabContainer"))
 	
 	_tab_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tab_bar = TabBar.new()
