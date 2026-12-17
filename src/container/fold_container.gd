@@ -14,7 +14,7 @@ var margin:=4
 var header_gap:=4
 
 func _ready() -> void:
-	var ed_int = Engine.get_singleton("EditorInterface")
+	var ed_int = (Engine.get_singleton(&"EditorInterface") if Engine.is_editor_hint() and Engine.has_singleton(&"EditorInterface") else null)
 	
 	gui_input.connect(_on_gui_input)
 	add_child(main_vbox)

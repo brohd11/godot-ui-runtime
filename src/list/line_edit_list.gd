@@ -2,6 +2,7 @@
 extends PanelContainer
 
 const Margin = preload("uid://drvok6pf7vnu6") #! resolve UtilR.Nodes.Margin
+const Icons = preload("uid://c85bmi3arnaty") #! resolve UIRuntime.Icons
 const UNode = preload("uid://bnf4h0107r8b4") #! resolve UtilR.UNode
 
 var _title_background:PanelContainer
@@ -197,9 +198,8 @@ class EntryLine extends HBoxContainer:
 
 class Util:
 	static func get_editor_icon(icon_name:String):
-		var editor_interface = Engine.get_singleton("EditorInterface")
-		if is_instance_valid(editor_interface):
-			return editor_interface.get_editor_theme().get_icon(icon_name, "EditorIcons")
+		# Editor theme in the editor, else whatever the host registered with UIRuntime.Icons.
+		return Icons.get_icon(icon_name)
 	
 	static func set_button_icon(button:Button, icon, fallback_text, show_text:=false):
 		if icon == null:

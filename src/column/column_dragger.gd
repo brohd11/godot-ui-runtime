@@ -35,7 +35,7 @@ func _ready():
 		custom_minimum_size.x = UIScale.px(4)
 	
 	
-	var ed_interface = Engine.get_singleton(&"EditorInterface")
+	var ed_interface = (Engine.get_singleton(&"EditorInterface") if Engine.is_editor_hint() and Engine.has_singleton(&"EditorInterface") else null)
 	if ed_interface:
 		if vertical:
 			grabber_icon = ed_interface.get_editor_theme().get_icon("v_grabber", "SplitContainer")

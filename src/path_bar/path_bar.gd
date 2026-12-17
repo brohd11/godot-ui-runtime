@@ -135,7 +135,7 @@ func _set_style_boxes(section:Button, style_box_dict:Dictionary[StringName, Styl
 		section.add_theme_stylebox_override(style_name, style_box_dict[style_name])
 
 func _set_theme_items() -> void:
-	var ed_int:Object = Engine.get_singleton("EditorInterface")
+	var ed_int:Object = (Engine.get_singleton(&"EditorInterface") if Engine.is_editor_hint() and Engine.has_singleton(&"EditorInterface") else null)
 	if not is_instance_valid(ed_int):
 		return
 	var ed_theme:Theme = ed_int.get_editor_theme()
